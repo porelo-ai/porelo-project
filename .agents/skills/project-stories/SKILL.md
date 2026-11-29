@@ -32,6 +32,8 @@ description: porelo-project rules for stories: a story as an issue of this repos
 - **A story in work is not widened**: a new issue joins it only when it is a bug or the story cannot be finished
   without it. Any other finding made during a work package goes into that package's follow-up story, which the person
   reviews as a whole.
+- **A story in Review or later is not changed**: neither its text nor its issues. A fault found in what it built is
+  corrected by a new story.
 - **A story's priority is the highest priority of its issues before Review**, changed with theirs. A story whose only
   open work is the operator's live test keeps the test's priority; one with nothing open before Review keeps its own;
   a story the operator set to Low stays Low and its open issues go down to Low.

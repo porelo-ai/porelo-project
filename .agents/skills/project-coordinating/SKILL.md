@@ -34,6 +34,14 @@ The agent working here coordinates the agents of the other repositories.
 - **Before asking the operator, or passing on an agent's claim ("never ran", a sum of sizes), look
   it up**: the operator's earlier answers, the handovers of earlier sprints, the measured times, and
   what is already set up on GitHub or a provider.
+- **Before ordering new work, the existing stories and issues are searched for it**: work a story already holds is
+  not ordered beside it, however urgent the moment looks; the moment's fault is met by the shortest step the
+  operator ordered, and the story is named.
+- **A red Build is told to the operator the moment it is seen**, before its cause is looked for; a watched Build is
+  read step by step, not only by its jobs' states.
+- **After every answer to the operator, each open lane is checked for its next step and its owner woken**: a wake
+  left unsent, a post unread or a question unanswered is driven at once, never left while the operator's own matter
+  is handled.
 - **An agent counts as working only once it has said it started**; an order sent is no work begun. An
   agent with open work that is idle and silent for 15 minutes, or past the p80 of its size, is asked
   at once.
@@ -46,6 +54,13 @@ The agent working here coordinates the agents of the other repositories.
   pushes, and participating repositories.** Put what needs the operator’s action first.
 - **Every report of the agents' work shows their table with each one's expected finish**, by the
   measured medians, and the expected acceptance of the next story whenever it moves, with its cause.
+- **A story's priority is the highest of its issues' priorities, which the planner keeps so**: a story made from
+  issues is given exactly that priority, and a story's priority is never set by hand apart from them; an analysis's
+  proposed priority stays a proposal until the operator sets it on the issue.
+- **A story in Review is never opened again by a new issue**: a follow-up of its work goes into a follow-up story of
+  its own, and a placement proposal names only stories before Review.
+- **A wait is no work and is never listed as an agent's task**: a running Build, a push or another agent's step
+  waited on is left out; an agent with nothing to do but wait is listed as having nothing open.
 
 ## Steering
 
