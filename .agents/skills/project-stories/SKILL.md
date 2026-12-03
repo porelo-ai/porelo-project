@@ -32,6 +32,10 @@ description: porelo-project rules for stories: a story as an issue of this repos
   code nearby; the coordinator checks the boundary before filing a part, and a part outside it goes to its owner.
 - **Every issue not in Idea appears in the story it serves.** Add a new or split issue to it when it leaves Idea, is
   filed in a later state or is started; an issue no story fits gets a new story.
+- **Stories have no cyclic dependencies.** A story may depend on another, but in one direction only: when an issue of
+  one story waits, directly or through other issues, on an issue of another, no issue of the other waits on one of
+  the first. This is checked over the blockers before a story's issues or blockers are written, and a cycle is
+  resolved by cutting the stories anew.
 - **A story in work is not widened**: a new issue joins it only when it is a bug or the story cannot be finished
   without it. Any other finding made during a work package goes into that package's follow-up story, which the person
   reviews as a whole.
