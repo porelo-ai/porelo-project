@@ -24,9 +24,8 @@ description: porelo-project rules for stories: a story as an issue of this repos
   furthest of them, however many still wait in Idea; without one, an issue in Review or
   later counts as Backlog, so the story stands at most in Backlog. A blocked issue shows as blocked and moves no story
   back. Each issue that stands before its story's state is shown as a warning on the story.
-- **A requirement here is planned as an issue only while it is not split.** Once its parts are filed in the
-  repositories that build them, the story names those parts; one built by a single repository is handed over and
-  leaves.
+- **A story's requirement stands in the story's own text until its analysis files issues in the repositories that
+  build them**; porelo-project holds no issue for it, so a story not yet analyzed has no issue and is an Idea.
 - **A part of a story is placed in the repository whose responsibility it is**, by that repository's and module's
   README boundary and what it must never depend on, never in the one that happens to reach the forge or call the
   code nearby; the coordinator checks the boundary before filing a part, and a part outside it goes to its owner.

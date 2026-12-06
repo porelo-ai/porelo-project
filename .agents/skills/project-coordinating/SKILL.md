@@ -13,7 +13,7 @@ The agent working here coordinates the agents of the other repositories.
   a requirement went away finished or abandoned.
 - **When a shared block or a shared skill changes, compare every copy's hash and text with this one**, at the commits
   the agents name, and once more at their tips before calling it done.
-- **A requirement here that waits on another repository's issue is checked against that repository**,
+- **A story whose requirement waits on another repository's issue is checked against that repository**,
   which does not know it is cited. Report every hit, never a truncated search.
 - **A check keyed on file names cannot verify a rename**; ask the history (`git log --diff-filter=D`)
   or the agent. A check over an empty set proves nothing, so assert it is not empty.

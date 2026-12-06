@@ -72,9 +72,10 @@ into a shared skill or this block, one that concerns only this machine into `.AG
 
 ## Work in this repository
 
-- **This repository holds no product code**, only `project.yml` and its documentation; the stories and the
-  requirements not yet placed are its GitHub Issues. There is no build: it is Markdown.
-- **A requirement moves to the repository that builds it as a handover, not a copy.**
+- **This repository holds no product code**, only `project.yml` and its documentation; the stories are its GitHub
+  Issues. There is no build: it is Markdown.
+- **A story's requirement reaches the repository that builds it as the issue its analysis files there**, never as a
+  copy kept here.
 - **`project.yml`'s keys are documented in `porelo`, under `doc/project-file.md`**, not here.
 
 | Before you | Load |
