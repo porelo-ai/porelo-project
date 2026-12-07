@@ -37,6 +37,7 @@ repositories:
         review: "optional"
         central: "git@github.com:porelo-ai/porelo-connections.git"
         description: "The shared list of the Porelo daemons a person's programs connect to"
+        issues: ["CN"]
         maturity: "crazy-chicken"
     sluice:
         review: "optional"
