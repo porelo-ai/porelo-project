@@ -33,6 +33,11 @@ repositories:
         description: "The interface, which reaches the daemon over the socket and never the filesystem"
         issues: ["F"]
         maturity: "crazy-chicken"
+    connections:
+        review: "optional"
+        central: "git@github.com:porelo-ai/porelo-connections.git"
+        description: "The shared list of the Porelo daemons a person's programs connect to"
+        maturity: "crazy-chicken"
     sluice:
         review: "optional"
         central: "git@github.com:porelo-ai/porelo-message-sluice.git"
