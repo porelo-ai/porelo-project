@@ -35,6 +35,9 @@ description: porelo-project rules for stories: a story as an issue of this repos
   one story waits, directly or through other issues, on an issue of another, no issue of the other waits on one of
   the first. This is checked over the blockers before a story's issues or blockers are written, and a cycle is
   resolved by cutting the stories anew.
+- **What an issue is known to break is repaired in the same story**: when an issue's plan or its work shows that it
+  breaks something elsewhere, in another repository, a caller, a pin's next raise or a test, a repair issue joins
+  that issue's story at once, so the story never reaches Review with a known break left for later.
 - **A story in work is not widened**: a new issue joins it only when it is a bug or the story cannot be finished
   without it. Any other finding made during a work package goes into that package's follow-up story, which the person
   reviews as a whole.
