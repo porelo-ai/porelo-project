@@ -109,6 +109,11 @@ repositories:
         central: "git@github.com:porelo-ai/porelo-forge-clients.git"
         description: "Clients for forge and build server APIs, one module per forge, knowing nothing of Porelo"
         maturity: "crazy-chicken"
+    telemetry:
+        review: "optional"
+        central: "git@github.com:porelo-ai/porelo-telemetry.git"
+        description: "The shared telemetry library of Porelo's Java services: traces, metrics and logs over OpenTelemetry, never a secret or a request's content"
+        maturity: "crazy-chicken"
     ecosystems:
         review: "optional"
         central: "git@github.com:porelo-ai/porelo-ecosystems.git"
