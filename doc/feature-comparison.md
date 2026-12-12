@@ -7,7 +7,8 @@ What Porelo has, what is planned for it and what is missing, beside twelve tools
 - **Porelo** is read from its documentation and the issue indexes of every Porelo repository. A planned feature names
   its issue; the index row says how far it is.
 - **The other tools** are read from their published documentation. Nothing of it is tested: ❌ means the pages read
-  do not name the feature and it does not fit how the tool is built, not that it is proven missing.
+  do not name the feature and it does not fit how the tool is built, not that it is proven missing. E2B was also
+  checked against its source code (github.com/e2b-dev) and its docs at docs.e2b.dev.
 - **Two tools are changing:** the public Daytona repository is archived while its cloud service runs on, and Vibe
   Kanban has announced its end.
 - **Two columns are runtimes, not tools:** gVisor and Kata Containers are OCI runtimes beneath an engine such as
@@ -49,7 +50,7 @@ the counts show how close a tool comes to Porelo's aims, not which tool is bette
 | **Squad** | 6 | 7 | 71 | 3 |
 | **Cond.** | 8 | 10 | 61 | 8 |
 | **VK** | 13 | 9 | 61 | 4 |
-| **E2B** | 13 | 6 | 42 | 26 |
+| **E2B** | 22 | 15 | 50 | 0 |
 | **Daytona** | 15 | 12 | 41 | 19 |
 | **gVisor** | 8 | 8 | 69 | 2 |
 | **Kata** | 7 | 9 | 70 | 1 |
@@ -61,20 +62,20 @@ Each feature links to the page that describes it.
 | Feature | Porelo | Docker SB | OpenShell | srt/CC | Codex | cu | Squad | Cond. | VK | E2B | Daytona | gVisor | Kata |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | [Agent isolated (a container or stronger)](https://github.com/porelo-ai/porelo/blob/main/doc/how-it-works.md)¹ · [2](https://github.com/porelo-ai/porelo/blob/main/doc/security.md) | ✅ | ✅ | ✅ | 🟡 | 🟡 | ✅ | ❌ | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ |
-| [Outbound network closed, failing closed](https://github.com/porelo-ai/porelo/blob/main/doc/security.md)² | ✅ | ✅ | ✅ | 🟡 | 🟡 | ❔ | ❌ | ❌ | ❌ | ❔ | ❔ | 🟡 | 🟡 |
-| [Blocked already when the name is resolved (its own resolver)](https://github.com/porelo-ai/porelo/blob/main/doc/security.md) | ✅ | ❌ | ❌ | 🟡 | ❌ | ❔ | ❌ | ❌ | ❌ | ❔ | ❔ | ❌ | ❌ |
-| [Only ports 80 and 443 to declared hosts](https://github.com/porelo-ai/porelo/blob/main/doc/reach.md) | ✅ | 🟡 | ❔ | 🟡 | ❔ | ❔ | ❌ | ❌ | ❌ | ❔ | ❔ | ❌ | ❌ |
-| [Named allow sets and a refuse list](https://github.com/porelo-ai/porelo/blob/main/doc/project-file.md)³ | ✅ | 🟡 | 🟡 | 🟡 | 🟡 | ❔ | ❌ | ❌ | ❌ | ❔ | ❔ | ❌ | ❌ |
-| [The person is asked when a connection is blocked](https://github.com/porelo-ai/porelo/blob/main/doc/how-it-works.md)⁴ | ✅ | ❔ | 🟡 | ✅ | 🟡 | ❔ | ❌ | ❌ | ❌ | ❔ | ❔ | ❌ | ❌ |
-| [A running task widened without a restart](https://github.com/porelo-ai/porelo/blob/main/doc/security.md) | ✅ | ❔ | ✅ | ✅ | ❔ | ❔ | ❌ | ❌ | ❌ | ❔ | ❔ | ❌ | ❌ |
-| [Credentials stay on the host (broker)](https://github.com/porelo-ai/porelo/blob/main/doc/credentials.md)⁵ | ✅ | ✅ | ✅ | ❌ | 🟡 | ❔ | ❌ | ❌ | ❌ | ❔ | ❔ | ❌ | ❌ |
-| [The broker prevents token theft](https://github.com/porelo-ai/porelo/blob/main/doc/reach.md)⁶ | ✅ | ❔ | ❔ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❔ | ❔ | ❌ | ❌ |
-| [Further services with their own key through the broker](https://github.com/porelo-ai/porelo/blob/main/doc/credentials.md) | ✅ | 🟡 | 🟡 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❔ | ❔ | ❌ | ❌ |
+| [Outbound network closed, failing closed](https://github.com/porelo-ai/porelo/blob/main/doc/security.md)² | ✅ | ✅ | ✅ | 🟡 | 🟡 | ❔ | ❌ | ❌ | ❌ | 🟡 | ❔ | 🟡 | 🟡 |
+| [Blocked already when the name is resolved (its own resolver)](https://github.com/porelo-ai/porelo/blob/main/doc/security.md) | ✅ | ❌ | ❌ | 🟡 | ❌ | ❔ | ❌ | ❌ | ❌ | ❌ | ❔ | ❌ | ❌ |
+| [Only ports 80 and 443 to declared hosts](https://github.com/porelo-ai/porelo/blob/main/doc/reach.md) | ✅ | 🟡 | ❔ | 🟡 | ❔ | ❔ | ❌ | ❌ | ❌ | 🟡 | ❔ | ❌ | ❌ |
+| [Named allow sets and a refuse list](https://github.com/porelo-ai/porelo/blob/main/doc/project-file.md)³ | ✅ | 🟡 | 🟡 | 🟡 | 🟡 | ❔ | ❌ | ❌ | ❌ | 🟡 | ❔ | ❌ | ❌ |
+| [The person is asked when a connection is blocked](https://github.com/porelo-ai/porelo/blob/main/doc/how-it-works.md)⁴ | ✅ | ❔ | 🟡 | ✅ | 🟡 | ❔ | ❌ | ❌ | ❌ | ❌ | ❔ | ❌ | ❌ |
+| [A running task widened without a restart](https://github.com/porelo-ai/porelo/blob/main/doc/security.md) | ✅ | ❔ | ✅ | ✅ | ❔ | ❔ | ❌ | ❌ | ❌ | ✅ | ❔ | ❌ | ❌ |
+| [Credentials stay on the host (broker)](https://github.com/porelo-ai/porelo/blob/main/doc/credentials.md)⁵ | ✅ | ✅ | ✅ | ❌ | 🟡 | ❔ | ❌ | ❌ | ❌ | ✅ | ❔ | ❌ | ❌ |
+| [The broker prevents token theft](https://github.com/porelo-ai/porelo/blob/main/doc/reach.md)⁶ | ✅ | ❔ | ❔ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🟡 | ❔ | ❌ | ❌ |
+| [Further services with their own key through the broker](https://github.com/porelo-ai/porelo/blob/main/doc/credentials.md) | ✅ | 🟡 | 🟡 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❔ | ❌ | ❌ |
 | [A subscription sign-in is renewed on the host](https://github.com/porelo-ai/porelo/blob/main/doc/credentials.md) | ✅ | ❔ | ❔ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| [An encrypted vault with a key slot per device](https://github.com/porelo-ai/porelo/blob/main/doc/credentials.md) | ✅ | ❔ | ❔ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❔ | ❔ | ❌ | ❌ |
+| [An encrypted vault with a key slot per device](https://github.com/porelo-ai/porelo/blob/main/doc/credentials.md) | ✅ | ❔ | ❔ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❔ | ❌ | ❌ |
 | [Git gate: review before the upstream, enforced](https://github.com/porelo-ai/porelo/blob/main/doc/security.md)⁷ · [2](https://github.com/porelo-ai/porelo/blob/main/doc/reach.md) | ✅ | ❔ | ❌ | ❌ | 🟡 | 🟡 | 🟡 | 🟡 | 🟡 | ❌ | ❌ | ❌ | ❌ |
 | [Three security classes (offline, guarded, online)](https://github.com/porelo-ai/porelo/blob/main/doc/security.md)⁸ | ✅ | ❌ | ❌ | ❌ | 🟡 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| [No git key in the container](https://github.com/porelo-ai/porelo/blob/main/doc/how-it-works.md) | ✅ | ❔ | ❔ | ❌ | ❔ | ❔ | ❌ | ❌ | ❌ | ❔ | ❔ | ❌ | ❌ |
+| [No git key in the container](https://github.com/porelo-ai/porelo/blob/main/doc/how-it-works.md) | ✅ | ❔ | ❔ | ❌ | ❔ | ❔ | ❌ | ❌ | ❌ | 🟡 | ❔ | ❌ | ❌ |
 | [The working copy is a clone, not a mount](https://github.com/porelo-ai/porelo/blob/main/doc/how-it-works.md)⁹ | ✅ | ✅ | ❔ | ❌ | 🟡 | ✅ | 🟡 | 🟡 | 🟡 | 🟡 | 🟡 | ❌ | ❌ |
 | [A task is kept, its session continues](https://github.com/porelo-ai/porelo/blob/main/doc/commands.md)¹⁰ | ✅ | ✅ | ❔ | 🟡 | 🟡 | ❔ | ✅ | ✅ | ✅ | ✅ | ✅ | 🟡 | ❌ |
 | [Several tasks in parallel](https://github.com/porelo-ai/porelo/blob/main/doc/how-it-works.md) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
@@ -82,7 +83,7 @@ Each feature links to the page that describes it.
 | [A signed or centrally set project configuration](https://github.com/porelo-ai/porelo/blob/main/doc/project-file.md)¹¹ | ✅ | 🟡 | ❔ | 🟡 | 🟡 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🟡 |
 | [Messages between tasks, signed and filtered](https://github.com/porelo-ai/porelo/blob/main/doc/messages.md) | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | [Any agent, as a package with a pinned checksum](https://github.com/porelo-ai/porelo/blob/main/README.md)¹² | ✅ | 🟡 | 🟡 | 🟡 | ❌ | 🟡 | 🟡 | 🟡 | 🟡 | 🟡 | 🟡 | ❌ | ❌ |
-| [A log of blocked connections and DNS queries](https://github.com/porelo-ai/porelo/blob/main/doc/security.md)¹³ · [2](https://github.com/porelo-ai/porelo/blob/main/doc/commands.md) | ✅ | 🟡 | ❔ | 🟡 | 🟡 | 🟡 | ❌ | ❌ | ❌ | ❔ | 🟡 | 🟡 | ❌ |
+| [A log of blocked connections and DNS queries](https://github.com/porelo-ai/porelo/blob/main/doc/security.md)¹³ · [2](https://github.com/porelo-ai/porelo/blob/main/doc/commands.md) | ✅ | 🟡 | ❔ | 🟡 | 🟡 | 🟡 | ❌ | ❌ | ❌ | ❌ | 🟡 | 🟡 | ❌ |
 | [A file handed to a running task, and recorded](https://github.com/porelo-ai/porelo/blob/main/doc/commands.md) | ✅ | 🟡 | ❔ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🟡 | 🟡 | ❌ | ❌ |
 | [The forge's build result back in the task](https://github.com/porelo-ai/porelo/blob/main/doc/running.md) | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🟡 | ❌ | ❌ | ❌ | ❌ | ❌ |
 | [Shows whether a task works or waits on somebody](https://github.com/porelo-ai/porelo/blob/main/doc/commands.md) | ✅ | ❔ | ❌ | ❌ | ❌ | ❌ | 🟡 | 🟡 | 🟡 | ❌ | ❌ | ❌ | ❌ |
@@ -91,8 +92,8 @@ Each feature links to the page that describes it.
 | [A programming interface for clients](https://github.com/porelo-ai/porelo/tree/main/wire/src/main/resources/varlink) | ✅ | ❔ | ✅ | 🟡 | ❔ | 🟡 | ❌ | 🟡 | ❌ | ✅ | ✅ | 🟡 | 🟡 |
 | [Installed as a Linux package (apt/dnf)](https://github.com/porelo-ai/porelo/blob/main/README.md)¹⁵ | ✅ | ❔ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | 🟡 |
 | [Windows, with Porelo in WSL](https://github.com/porelo-ai/porelo-frontend)¹⁶ | ✅ | ✅ | 🟡 | 🟡 | ✅ | ❔ | ❔ | ❌ | ✅ | ✅ | ✅ | ❔ | ❔ |
-| [Its own certificate authority for outbound TLS](https://github.com/porelo-ai/porelo/blob/main/doc/credentials.md) | ✅ | ❔ | ❔ | ❔ | ❔ | ❌ | ❌ | ❌ | ❌ | ❔ | ❔ | ❌ | ❌ |
-| [Everything stopped with one command](https://github.com/porelo-ai/porelo/blob/main/doc/commands.md#panic) | ✅ | ❔ | ❔ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❔ | ❔ | ❌ | ❌ |
+| [Its own certificate authority for outbound TLS](https://github.com/porelo-ai/porelo/blob/main/doc/credentials.md) | ✅ | ❔ | ❔ | ❔ | ❔ | ❌ | ❌ | ❌ | ❌ | ✅ | ❔ | ❌ | ❌ |
+| [Everything stopped with one command](https://github.com/porelo-ai/porelo/blob/main/doc/commands.md#panic) | ✅ | ❔ | ❔ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❔ | ❌ | ❌ |
 | [Doctor's findings as data](https://github.com/porelo-ai/porelo/blob/main/doc/commands.md#doctor) | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🟡 |
 | [Review a diff in the IDE](https://github.com/porelo-ai/porelo-intellij/blob/main/doc/index.md) | ✅ | ❌ | ❌ | ✅ | ❔ | ❌ | ❌ | ❌ | 🟡 | ❌ | ❌ | ❌ | ❌ |
 | [Tokens counted per task](https://github.com/porelo-ai/porelo/blob/main/doc/credentials.md) | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
@@ -118,9 +119,11 @@ Each feature links to the page that describes it.
    Deny. CC asks for a new domain. OpenShell holds risky policy changes back for review. Codex asks by its approval
    rule, per action.
 5. **Broker:** Porelo trades a task-bound phantom token for the real key. Codex Cloud hands secrets out only in its
-   setup phase.
+   setup phase. E2B Cloud injects stored secrets as HTTPS headers at its egress proxy, outside the sandbox: Cloud only
+   and HTTPS only; its self-hosted runtime does not.
 6. **Token theft:** Porelo blocks `refresh_token` and `client_credentials` grants from the task, holds tokens back in
-   responses and drops the task's own auth headers.
+   responses and drops the task's own auth headers. E2B Cloud only replaces the task's own header and blocks no
+   grants.
 7. **Git gate:** 🟡 means a diff can be reviewed, but nothing enforces it: the agent holds git rights itself (Squad,
    Cond., VK, cu). Codex asks per action, not per push.
 8. **Security classes:** the Codex modes (read-only, workspace-write, full access) measure something else.
@@ -157,13 +160,13 @@ Each feature names its issue; the index row says how far it is.
 | New dependencies checked (slopsquatting) | 🟡 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | porelo [porelo#23](https://github.com/porelo-ai/porelo/issues/23) |
 | A template for a local provider | 🟡 | ❌ | 🟡 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | porelo [porelo#29](https://github.com/porelo-ai/porelo/issues/29) |
 | The whole diff in review | 🟡 | ❌ | ❌ | ❌ | ❔ | 🟡 | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | porelo [porelo#31](https://github.com/porelo-ai/porelo/issues/31) |
-| A tamper-evident event log² | 🟡 | 🟡 | ❌ | ❌ | 🟡 | ❌ | ❌ | ❌ | ❌ | ❔ | 🟡 | ❌ | ❌ | porelo [porelo#35](https://github.com/porelo-ai/porelo/issues/35), then [porelo#15](https://github.com/porelo-ai/porelo/issues/15) |
+| A tamper-evident event log² | 🟡 | 🟡 | ❌ | ❌ | 🟡 | ❌ | ❌ | ❌ | ❌ | 🟡 | 🟡 | ❌ | ❌ | porelo [porelo#35](https://github.com/porelo-ai/porelo/issues/35), then [porelo#15](https://github.com/porelo-ai/porelo/issues/15) |
 | An approve bound to the reviewed version | 🟡 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | porelo [porelo#19](https://github.com/porelo-ai/porelo/issues/19) (`--commit` exists) |
 | A task's virtual screen seen and controlled | 🟡 | ❔ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ | ❌ | ❌ | porelo [porelo#7](https://github.com/porelo-ai/porelo/issues/7) |
 | Waiting work tried in a fresh container | 🟡 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❔ | 🟡 | ❌ | ❌ | ❌ | ❌ | porelo [porelo#392](https://github.com/porelo-ai/porelo/issues/392), porelo-frontend [porelo-frontend#193](https://github.com/porelo-ai/porelo-frontend/issues/193) |
 | An overview in the terminal that updates itself | 🟡 | ❔ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | porelo [porelo#166](https://github.com/porelo-ai/porelo/issues/166) |
 | An attached agent shown at rest or working | 🟡 | ❌ | ❌ | ❌ | ❌ | ❌ | 🟡 | 🟡 | 🟡 | ❌ | ❌ | ❌ | ❌ | porelo [porelo#13](https://github.com/porelo-ai/porelo/issues/13), porelo-frontend [porelo-frontend#200](https://github.com/porelo-ai/porelo-frontend/issues/200) |
-| What the machine did, past the end of a task | 🟡 | 🟡 | ❌ | ❌ | 🟡 | ❌ | ❌ | ❌ | ❌ | ❔ | 🟡 | ❌ | ❌ | porelo [porelo#69](https://github.com/porelo-ai/porelo/issues/69) |
+| What the machine did, past the end of a task | 🟡 | 🟡 | ❌ | ❌ | 🟡 | ❌ | ❌ | ❌ | ❌ | 🟡 | 🟡 | ❌ | ❌ | porelo [porelo#69](https://github.com/porelo-ai/porelo/issues/69) |
 | A waiting push read as a pull request | 🟡 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | porelo-frontend [porelo-frontend#194](https://github.com/porelo-ai/porelo-frontend/issues/194) |
 | A timeline of everything a piece of work did | 🟡 | ❌ | ❌ | ❌ | ❌ | 🟡 | ❌ | 🟡 | 🟡 | ❌ | ❌ | ❌ | ❌ | porelo-frontend [porelo-frontend#10](https://github.com/porelo-ai/porelo-frontend/issues/10), [porelo-frontend#11](https://github.com/porelo-ai/porelo-frontend/issues/11) |
 | An unattended job's refusal reaches a person | 🟡 | ❔ | ❔ | ❌ | ❔ | ❌ | ❌ | ❔ | ❔ | ❌ | ❌ | ❌ | ❌ | [porelo-project#233](https://github.com/porelo-ai/porelo-project/issues/233) |
@@ -174,29 +177,30 @@ Each feature names its issue; the index row says how far it is.
 | Four eyes at the gate | 🟡 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | porelo [porelo#27](https://github.com/porelo-ai/porelo/issues/27) |
 | A wall-clock limit for unattended runs | 🟡 | ❔ | ❔ | ❌ | ❔ | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ | ❌ | ❌ | porelo [porelo#28](https://github.com/porelo-ai/porelo/issues/28) |
 | The providers a project or machine allows | 🟡 | ✅ | 🟡 | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | porelo [porelo#32](https://github.com/porelo-ai/porelo/issues/32), [porelo-project#258](https://github.com/porelo-ai/porelo-project/issues/258) |
-| An organization's policy developers cannot override⁶ | 🟡 | ✅ | ❔ | ✅ | ✅ | ❌ | ❌ | ❔ | ❌ | ❔ | 🟡 | ❔ | 🟡 | [porelo-project#258](https://github.com/porelo-ai/porelo-project/issues/258), porelo-frontend [porelo-frontend#179](https://github.com/porelo-ai/porelo-frontend/issues/179) |
+| An organization's policy developers cannot override⁶ | 🟡 | ✅ | ❔ | ✅ | ✅ | ❌ | ❌ | ❔ | ❌ | ❌ | 🟡 | ❔ | 🟡 | [porelo-project#258](https://github.com/porelo-ai/porelo-project/issues/258), porelo-frontend [porelo-frontend#179](https://github.com/porelo-ai/porelo-frontend/issues/179) |
 | Logs documented field by field, a data-protection page, an inventory | 🟡 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | porelo [porelo#36](https://github.com/porelo-ai/porelo/issues/36), [porelo#25](https://github.com/porelo-ai/porelo/issues/25), [porelo#37](https://github.com/porelo-ai/porelo/issues/37) |
 | Unused key slots and deploy keys reported | 🟡 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | porelo [porelo#34](https://github.com/porelo-ai/porelo/issues/34) |
-| Intermediate results handed between tasks | 🟡 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❔ | 🟡 | ❌ | ❌ | porelo [porelo#30](https://github.com/porelo-ai/porelo/issues/30) |
+| Intermediate results handed between tasks | 🟡 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 🟡 | 🟡 | ❌ | ❌ | porelo [porelo#30](https://github.com/porelo-ai/porelo/issues/30) |
 | Several machines on one homeserver, groups | 🟡 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | porelo [porelo#391](https://github.com/porelo-ai/porelo/issues/391), [porelo#22](https://github.com/porelo-ai/porelo/issues/22) |
-| A stance on A2A, MCP, ACP and AG-UI | 🟡 | ❔ | ❔ | ❔ | ❔ | 🟡 | ❔ | ❔ | ❔ | ❔ | ❔ | ❌ | ❌ | [porelo-project#259](https://github.com/porelo-ai/porelo-project/issues/259) |
+| A stance on A2A, MCP, ACP and AG-UI | 🟡 | ❔ | ❔ | ❔ | ❔ | 🟡 | ❔ | ❔ | ❔ | 🟡 | ❔ | ❌ | ❌ | [porelo-project#259](https://github.com/porelo-ai/porelo-project/issues/259) |
 | macOS, with Apple Containers | 🟡 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | [porelo-project#260](https://github.com/porelo-ai/porelo-project/issues/260) |
-| More agents: Copilot CLI, Grok Build, OpenCode | 🟡 | ✅ | 🟡 | ❌ | ❌ | 🟡 | 🟡 | 🟡 | ✅ | 🟡 | 🟡 | ❌ | ❌ | [porelo-project#229](https://github.com/porelo-ai/porelo-project/issues/229), [porelo-project#230](https://github.com/porelo-ai/porelo-project/issues/230), [porelo-project#231](https://github.com/porelo-ai/porelo-project/issues/231) |
+| More agents: Copilot CLI, Grok Build, OpenCode | 🟡 | ✅ | 🟡 | ❌ | ❌ | 🟡 | 🟡 | 🟡 | ✅ | ✅ | 🟡 | ❌ | ❌ | [porelo-project#229](https://github.com/porelo-ai/porelo-project/issues/229), [porelo-project#230](https://github.com/porelo-ai/porelo-project/issues/230), [porelo-project#231](https://github.com/porelo-ai/porelo-project/issues/231) |
 | More providers through the broker: xAI, Zhipu | 🟡 | 🟡 | 🟡 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | porelo [porelo#395](https://github.com/porelo-ai/porelo/issues/395), [porelo#396](https://github.com/porelo-ai/porelo/issues/396) |
 | A device's key released only with a touch or a PIN | 🟡 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | porelo-frontend [porelo-frontend#127](https://github.com/porelo-ai/porelo-frontend/issues/127) |
 | Several attempts at one assignment, compared ("best of N")⁷ | 🟡 | ❌ | ❌ | ❌ | 🟡 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | porelo [porelo#38](https://github.com/porelo-ai/porelo/issues/38) |
 | Rollback points per agent turn (files and chat)⁸ | 🟡 | ❌ | ❌ | 🟡 | ❔ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | porelo [porelo#39](https://github.com/porelo-ai/porelo/issues/39) |
-| A port forward or preview URL to the dev server | 🟡 | ✅ | ❔ | ❌ | ❌ | 🟡 | ❌ | ❔ | ✅ | ❔ | ✅ | 🟡 | 🟡 | porelo [porelo#40](https://github.com/porelo-ai/porelo/issues/40) |
+| A port forward or preview URL to the dev server | 🟡 | ✅ | ❔ | ❌ | ❌ | 🟡 | ❌ | ❔ | ✅ | ✅ | ✅ | 🟡 | 🟡 | porelo [porelo#40](https://github.com/porelo-ai/porelo/issues/40) |
 | Line comments in review sent back to the agent | 🟡 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❔ | ✅ | ❌ | ❌ | ❌ | ❌ | porelo [porelo#41](https://github.com/porelo-ai/porelo/issues/41) |
 | An MCP gateway on the host that sees tool calls | 🟡 | ✅ | ❔ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❔ | ❌ | ❌ | porelo [porelo#42](https://github.com/porelo-ai/porelo/issues/42) |
 | A recording of the session, played back | 🟡 | ❌ | ❌ | ❌ | ❌ | 🟡 | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | porelo [porelo#43](https://github.com/porelo-ai/porelo/issues/43) |
-| Containers inside a task (Docker or Podman for Testcontainers) | 🟡 | ✅ | ❔ | ❌ | ❌ | ❔ | ❌ | ❌ | ❌ | ❔ | ❔ | ✅ | ✅ | porelo [porelo#44](https://github.com/porelo-ai/porelo/issues/44) |
+| Containers inside a task (Docker or Podman for Testcontainers) | 🟡 | ✅ | ❔ | ❌ | ❌ | ❔ | ❌ | ❌ | ❌ | ✅ | ❔ | ✅ | ✅ | porelo [porelo#44](https://github.com/porelo-ai/porelo/issues/44) |
 
 1. **Alert:** Codex lets a reviewing agent refuse risky actions. That comes closest, but it is no alert on what
    looks wrong. gVisor's runtime monitoring can feed an alerting tool, but freezes nothing.
 2. **Event log:**
    - Docker SB: audit entries.
    - Codex: OpenTelemetry.
+   - E2B: sandbox lifecycle events, kept 7 days.
    - Daytona: audit logs in its enterprise offer.
    - None of them describes its log as tamper-evident.
 3. **MCP:** Docker SB routes MCP through a gateway with organization policies. In Codex, admins restrict the MCP
@@ -218,12 +222,12 @@ unseen.
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Snapshot, fork, pause and resume with memory | ❌ | 🟡 | ❔ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ | ✅ | 🟡 | **partly:** forking a task fits; CRIU with rootless Podman is limited |
 | A pull request on the forge from the approve, with a description | ❌ | ❌ | ❌ | ❌ | ❔ | ❌ | ❌ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | **partly:** work on the host with the host's key; the description must not come from the agent unreviewed |
-| Network rules per program | ❌ | ❔ | ✅ | ❌ | ❌ | ❔ | ❌ | ❌ | ❌ | ❔ | ❔ | ❌ | ❌ | **partly:** of little use while everything in a task belongs to one agent; hard with nftables |
-| Rules per HTTP method or path¹ | ❌ | ❔ | 🟡 | 🟡 | ❌ | ❔ | ❌ | ❌ | ❌ | ❔ | ❔ | ❌ | ❌ | **partly:** needs TLS interception beyond the broker, more attack surface on the host |
-| GPU passthrough into the task | ❌ | 🟡 | ✅ | ❌ | ❌ | ❔ | ❌ | ❌ | ❌ | ❔ | ✅ | ✅ | ✅ | **partly:** possible with Podman and CDI; local models belong on the host, as porelo [porelo#29](https://github.com/porelo-ai/porelo/issues/29) has it |
-| Export over OpenTelemetry | ❌ | ❔ | ❌ | ❔ | ✅ | ❌ | ❌ | ❌ | ❌ | ❔ | ✅ | ❌ | ✅ | **partly:** needless for one person, useful for companies; small as an output of porelo [porelo#35](https://github.com/porelo-ai/porelo/issues/35) |
+| Network rules per program | ❌ | ❔ | ✅ | ❌ | ❌ | ❔ | ❌ | ❌ | ❌ | ❌ | ❔ | ❌ | ❌ | **partly:** of little use while everything in a task belongs to one agent; hard with nftables |
+| Rules per HTTP method or path¹ | ❌ | ❔ | 🟡 | 🟡 | ❌ | ❔ | ❌ | ❌ | ❌ | ❌ | ❔ | ❌ | ❌ | **partly:** needs TLS interception beyond the broker, more attack surface on the host |
+| GPU passthrough into the task | ❌ | 🟡 | ✅ | ❌ | ❌ | ❔ | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ | ✅ | **partly:** possible with Podman and CDI; local models belong on the host, as porelo [porelo#29](https://github.com/porelo-ai/porelo/issues/29) has it |
+| Export over OpenTelemetry | ❌ | ❔ | ❌ | ❔ | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ | ❌ | ✅ | **partly:** needless for one person, useful for companies; small as an output of porelo [porelo#35](https://github.com/porelo-ai/porelo/issues/35) |
 | A kanban or task board | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | **partly:** overlaps with the interface; the forge manages tasks better |
-| A devcontainer file as the image source | ❌ | ❔ | ❔ | ❌ | 🟡 | ❔ | ❌ | ❔ | ❔ | ❔ | ❔ | ❌ | ❌ | **no:** it gives only `image` or `build`, with the tools behind `features` that Porelo does not fetch; an image per repository comes from `porelo.yml` instead |
+| A devcontainer file as the image source | ❌ | ❔ | ❔ | ❌ | 🟡 | ❔ | ❌ | ❔ | ❔ | 🟡 | ❔ | ❌ | ❌ | **no:** it gives only `image` or `build`, with the tools behind `features` that Porelo does not fetch; an image per repository comes from `porelo.yml` instead |
 
 1. **HTTP rules:** OpenShell names approving a new API method. srt intercepts TLS experimentally.
 
