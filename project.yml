@@ -139,6 +139,11 @@ repositories:
         central: "git@github.com:porelo-ai/porelo-mcp.git"
         description: "Porelo's API as MCP tools, generated from the daemon's contract and holding no rule of its own"
         maturity: "crazy-chicken"
+    contracts:
+        review: "optional"
+        central: "git@github.com:porelo-ai/porelo-contracts.git"
+        description: "Every interface Porelo defines, written once in TypeSpec; each format its parts and others use is generated from it"
+        maturity: "crazy-chicken"
     planner:
         review: "optional"
         central: "git@github.com:porelo-ai/porelo-planner.git"
