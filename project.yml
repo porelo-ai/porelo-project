@@ -142,7 +142,7 @@ repositories:
     contracts:
         review: "optional"
         central: "git@github.com:porelo-ai/porelo-contracts.git"
-        description: "Every interface Porelo defines, written once in TypeSpec; each format its parts and others use is generated from it"
+        description: "Every interface Porelo defines, written once in TypeSpec, with the formats generated from it and the Java transport its parts share"
         maturity: "crazy-chicken"
     planner:
         review: "optional"
