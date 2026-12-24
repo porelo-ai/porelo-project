@@ -1,0 +1,78 @@
+roles:
+  analyst: {end: result, workspace: readOnly, rights: [report]}
+  author: {end: push, workspace: own, rights: [push, reply]}
+  reader: {end: findings, workspace: own, readLanded: true, rights: [report]}
+  deputy:
+    end: result
+    workspace: none
+    rights: [report, decide]
+    tools:
+      planner: {access: read, tools: [answerNeedsYou, reportTask]}
+deputy: {retries: 1, interval: 10, agent: claude, model: claude-opus-5-5}
+work:
+  In analysis:
+    from: [New, Accepted]
+    done: Analyzed
+    per: repository
+    modes: [UNATTENDED, AGENT]
+    result: ANALYSIS
+    role: analyst
+    order: >-
+      Analyze the issue of {story} given below: read the code it names and give its plan, its size and what only the
+      operator can decide; then end with your outcome.
+    models: {claude: claude-opus-5-5, codex: gpt-6.1-sol}
+  Under estimation:
+    from: [Analyzed]
+    done: Estimated
+    per: repository
+    modes: [UNATTENDED, AGENT]
+    result: ESTIMATE
+    role: analyst
+    order: >-
+      Estimate the issue of {story} given below: read its plan and the code it names, give its size (XS to XL) against
+      the measured velocity, name what makes it uncertain; then end with your outcome.
+    models: {claude: claude-opus-5-5, codex: gpt-6.1-sol}
+  Backlog check:
+    from: [Estimated]
+    done: Backlog
+    per: repository
+    modes: [UNATTENDED, AGENT]
+    result: READINESS
+    role: analyst
+    order: >-
+      Check whether each issue of {story} given below is ready for the backlog: whether it names a plan, a size
+      and its blockers, or that it has none; then end with your outcome.
+    models: {claude: claude-opus-5-5, codex: gpt-6.1-sol}
+  Implementing:
+    from: [Backlog]
+    done: Review
+    then: Reading
+    per: repository
+    role: author
+    modes: [UNATTENDED, AGENT]
+    order: >-
+      Build {issues} of {story}, each issue in a sub-agent of its own named by its id, as the issue's plan says: each
+      test red first, then green; review each, commit, and end with your outcome.
+    models: {codex: gpt-6.1-sol, claude: claude-opus-5-5}
+  Reading:
+    from: [Implementing, Reworking, Review]
+    done: Review
+    blocked: Reworking
+    per: repository
+    role: reader
+    modes: [UNATTENDED]
+    order: >-
+      Read the changes {tasks} made for {issues} of {story}, change nothing, and end with one Findings: block, one
+      finding a line: <n>. <blocking|note> | <file or -> | <line or -> | <text>.
+    models: {agy: gemini-4-argon-high}
+  Reworking:
+    from: [Reading, Review]
+    done: Review
+    then: Reading
+    per: repository
+    role: author
+    modes: [UNATTENDED, AGENT]
+    order: >-
+      Fix the blocking findings the reading or the person's review of {issues} of {story} gave, each issue's in a
+      sub-agent of its own named by its id, each with a test seen to fail first; commit, and end with your outcome.
+    models: {codex: gpt-6.1-sol, claude: claude-opus-5-5}

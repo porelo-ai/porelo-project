@@ -33,6 +33,13 @@ commits:
 # The services a task's requests are signed for, so the planner knows which task of this project wrote.
 signed: [planner]
 
+# What a task may be granted of the planner: every read, and the two answers a plan's deputy gives.
+# A task gets a part of this only where its role in stories/work.yml, or its start, names it.
+tools:
+    planner:
+        access: read
+        tools: [answerNeedsYou, reportTask]
+
 # The repositories the work happens in. A task works on exactly one, named at
 # 'porelo task start --repository <name>'; these names are what a person types.
 #
