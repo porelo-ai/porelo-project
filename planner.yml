@@ -6,5 +6,4 @@
 tracker:
     kind: adapter
     adapter: github
-    project: porelo-ai/1
     board: https://github.com/orgs/porelo-ai/projects/1
