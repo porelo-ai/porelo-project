@@ -41,7 +41,7 @@ jobs:
                   printf '%s\n' 'Acquire::http::Timeout "20";' 'Acquire::Retries "2";' > /etc/apt/apt.conf.d/99-timeouts
                   echo "== apt-get update"
                   s=$(date +%s); apt-get update --error-on=any 2>&1 | stamp; echo "apt-get update: $(( $(date +%s) - s )) s"
-                  deps="podman nftables dnsmasq-base git util-linux"
+                  deps="podman nftables passt git util-linux"
                   echo "== what installing porelo's dependencies fetches (Recommends included, as the check installs)"
                   apt-get install --print-uris -qq $deps 2>/dev/null | awk -F"'" '/^.http/{print $2}' > /tmp/uris
                   echo "files: $(wc -l < /tmp/uris)"
