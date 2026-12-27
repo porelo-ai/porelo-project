@@ -156,6 +156,11 @@ repositories:
         central: "git@github.com:porelo-ai/porelo-planner.git"
         description: "The planner: a project's stories and issues, kept in Git, served to the window over a REST API"
         maturity: "crazy-chicken"
+    journeys:
+        review: "optional"
+        central: "git@github.com:porelo-ai/porelo-journeys.git"
+        description: "The ways people work with Porelo, played on the real product: each one a readable scenario, a test and a narrated video"
+        maturity: "crazy-chicken"
 
 image:
     from: "docker.io/library/ubuntu:24.04@sha256:68ee22004a9109b44973313b02ff7b1de250f1de0f5ecb628d73f579aaff33ac"
